@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+﻿import React, { useEffect, useMemo, useRef, useState } from 'react';
 import InstructionBox from './components/InstructionBox';
 import ProgressBar from './components/ProgressBar';
 import { POI_OPTIONS, ROUTE_STEPS } from './data/routes';
@@ -18,12 +18,16 @@ export default function App() {
 
   const currentStep = ROUTE_STEPS[stepIndex];
 
-  const summary = useMemo(() => ({
-    currentLabel: currentStep.title,
-    progressText: `${stepIndex + 1} / ${ROUTE_STEPS.length}`,
-  }), [currentStep.title, stepIndex]);
+  const summary = useMemo(
+    () => ({
+      currentLabel: currentStep.title,
+      progressText: `${stepIndex + 1} / ${ROUTE_STEPS.length}`,
+    }),
+    [currentStep.title, stepIndex],
+  );
 
   useEffect(() => {
+    document.title = '쉼표, 길찾기';
     ROUTE_STEPS.forEach((step) => {
       const image = new Image();
       image.src = step.image;
@@ -89,7 +93,15 @@ export default function App() {
   return (
     <div className="shell">
       <header className="topbar">
-        <button className="back-btn" type="button">뒤로가기</button>
+        <div className="brand-row">
+          <a className="brand-link" href="https://github.com/leesiwoo0530/realcomma" aria-label="메인 웹으로 이동">
+            메인 웹 보기
+          </a>
+          <span className="brand-badge">쉼표, 길찾기</span>
+        </div>
+        <button className="back-btn" type="button" onClick={() => window.location.assign('https://github.com/leesiwoo0530/realcomma')}>
+          ← 메인 웹으로 돌아가기
+        </button>
         <div className="current-path">
           <span className="current-label">현재 위치</span>
           <strong>{summary.currentLabel}</strong>
@@ -112,7 +124,9 @@ export default function App() {
             <span>출발지</span>
             <select value={startPoi} onChange={(e) => setStartPoi(e.target.value)}>
               {POI_OPTIONS.map((item) => (
-                <option key={item.id} value={item.id}>{item.label}</option>
+                <option key={item.id} value={item.id}>
+                  {item.label}
+                </option>
               ))}
             </select>
           </label>
@@ -120,14 +134,22 @@ export default function App() {
             <span>도착지</span>
             <select value={endPoi} onChange={(e) => setEndPoi(e.target.value)}>
               {POI_OPTIONS.map((item) => (
-                <option key={item.id} value={item.id}>{item.label}</option>
+                <option key={item.id} value={item.id}>
+                  {item.label}
+                </option>
               ))}
             </select>
           </label>
           <div className="button-row">
-            <button type="button" className="primary" onClick={handleNext}>다음 경로</button>
-            <button type="button" className="secondary" onClick={handlePrevious}>이전 경로</button>
-            <button type="button" className="secondary" onClick={handleReplay}>처음부터</button>
+            <button type="button" className="primary" onClick={handleNext}>
+              다음 경로
+            </button>
+            <button type="button" className="secondary" onClick={handlePrevious}>
+              이전 경로
+            </button>
+            <button type="button" className="secondary" onClick={handleReplay}>
+              처음부터
+            </button>
           </div>
         </section>
 
@@ -142,7 +164,7 @@ export default function App() {
             <img src={currentStep.image} alt={currentStep.label} className="step-image" />
             <div className="map-sticker" aria-hidden="true">
               <img src={mascotSticker} alt="" className="map-sticker-image" />
-              <span className="map-sticker-label">안내</span>
+              <span className="map-sticker-label">쉼표,</span>
             </div>
           </div>
           <div className="viewer-actions">
@@ -156,9 +178,11 @@ export default function App() {
       {elevatorPromptOpen && (
         <div className="popup-backdrop" role="dialog" aria-modal="true" aria-label="엘리베이터 확인">
           <div className="popup-card">
-            <div className="popup-message">엘리베이터를 이용해주세요</div>
+            <div className="popup-message">엘리베이터를 이용하시겠어요?</div>
             <div className="popup-actions">
-              <button type="button" className="primary" onClick={handleElevatorConfirm}>확인</button>
+              <button type="button" className="primary" onClick={handleElevatorConfirm}>
+                확인
+              </button>
             </div>
           </div>
         </div>
